@@ -75,6 +75,7 @@ a { color: inherit; text-decoration-color: var(--red); text-decoration-thickness
 .contact li { padding: .8rem 0; border-bottom: 1px solid #9a9ea5; }
 .contact .button:hover { background: var(--ink); color: var(--white); }
 .small { font-size: .9rem; }
+.address { font-weight: 700; font-size: 1.25rem; user-select: all; overflow-wrap: anywhere; }
 
 footer { padding: 4rem var(--edge) 3rem; display: grid; gap: 2.5rem clamp(2rem, 5vw, 5rem); color: var(--quiet); font-size: .9rem; line-height: 1.8; }
 footer h2 { font-size: 1rem; color: var(--white); }
@@ -83,6 +84,7 @@ footer h2 { font-size: 1rem; color: var(--white); }
 @media (max-width: 760px) {
   .wide, .pair, .work, .how dl, .contact, footer { grid-template-columns: 1fr; }
   .bench { grid-template: "lead" "made" "knobs" "code" / minmax(0, 1fr); }
+  .small { display: none; }
   .bar nav a:not(:last-child) { display: none; }
   .scrub .stage { height: 340vh; }
 }
