@@ -1,0 +1,77 @@
+@font-face { font-family: Zen; font-weight: 500; font-display: swap; src: url(assets/fonts/zen-medium.woff2) format("woff2"); }
+@font-face { font-family: Zen; font-weight: 700; font-display: swap; src: url(assets/fonts/zen-bold.woff2) format("woff2"); }
+
+/* 黒は本編の背景と同じ。明るい面は鋳物のアルミの色。赤は尾灯と押す所だけ */
+:root { --black: #000; --white: #f4f5f7; --quiet: #a5a8af; --alloy: #cfd2d6; --ink: #15171a; --red: #ff2618; --edge: clamp(1.25rem, 4.5vw, 5rem); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
+body { margin: 0; background: var(--black); color: var(--white); font: 500 1.0625rem/1.9 Zen, "Hiragino Sans", "Yu Gothic", sans-serif; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, .big { font-weight: 700; margin: 0; line-height: 1.4; text-wrap: balance; word-break: auto-phrase; }
+h2 { font-size: clamp(1.6rem, 3vw, 2.5rem); }
+h3 { font-size: clamp(1.2rem, 1.7vw, 1.5rem); }
+p { margin: .75rem 0 0; max-width: 36em; }
+a { color: inherit; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: .3em; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
+.skip { position: fixed; left: 1rem; top: -4rem; z-index: 3; background: var(--white); color: var(--ink); padding: .5rem 1rem; }
+.skip:focus { top: 1rem; }
+.button { display: inline-block; margin-top: .75rem; padding: .7rem 1.6rem; background: var(--red); color: #000; font-weight: 700; text-decoration: none; }
+.button:hover { background: var(--white); }
+
+.bar { position: fixed; inset: 0 0 auto; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem var(--edge); background: #000; }
+.logo img { width: clamp(110px, 13vw, 179px); }
+.bar nav { display: flex; gap: clamp(.9rem, 2.5vw, 2.25rem); font-size: .95rem; }
+.bar nav a { text-decoration: none; white-space: nowrap; }
+.bar nav a:hover { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+
+.view { position: relative; height: 100svh; overflow: hidden; }
+.view canvas, .view .still { position: absolute; inset: 0; width: 100%; height: 100%; }
+.view .still { object-fit: cover; }
+.view canvas { display: none; }
+.view::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(#0000, #000 92%); }
+.say { position: absolute; z-index: 1; left: var(--edge); right: var(--edge); bottom: clamp(1.75rem, 5vh, 4rem); }
+.say h1, .say .big { font-size: clamp(1.55rem, 3.2vw, 3.25rem); max-width: none; }
+.hint { color: var(--quiet); }
+.say.last, .hint { display: none; }
+.scrub .stage { height: 420vh; }
+.scrub .view { position: sticky; top: 0; }
+.scrub .view canvas, .scrub .say.last, .scrub .hint { display: block; }
+.scrub .view .still { display: none; }
+.scrub .say { transition: opacity .35s, visibility .35s; }
+.scrub .away { opacity: 0; visibility: hidden; }
+
+.services { background: var(--alloy); color: var(--ink); padding: clamp(4rem, 9vw, 8rem) var(--edge); }
+.services h3 { margin-top: 1.25rem; }
+.wide { margin-top: clamp(2rem, 4vw, 3.5rem); display: grid; grid-template-columns: 2fr 1fr; gap: clamp(1.5rem, 3vw, 3rem); align-items: end; }
+.wide h3 { font-size: clamp(1.4rem, 2.4vw, 2.1rem); margin: 0; }
+.pair { margin-top: clamp(2.5rem, 5vw, 4.5rem); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 3vw, 3rem); }
+
+.work { padding: clamp(4rem, 9vw, 8rem) var(--edge); display: grid; grid-template-columns: 2fr 1fr; gap: clamp(1.5rem, 3vw, 3rem); align-items: end; }
+.work h2 { font-size: clamp(1.4rem, 2.4vw, 2.1rem); }
+.film { aspect-ratio: 16 / 9; background: #101114; }
+.film iframe { width: 100%; height: 100%; border: 0; display: block; }
+.play { position: relative; display: block; }
+.play span { position: absolute; left: 0; bottom: 0; padding: .6rem 1.25rem; background: var(--red); color: #000; font-weight: 700; }
+.play:hover span { background: var(--white); }
+
+.how { padding: 0 var(--edge) clamp(4rem, 9vw, 8rem); }
+.how dl { margin: 2rem 0 2.5rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 3vw, 3rem); }
+.how dt { font-weight: 700; font-size: 1.25rem; }
+.how dd { margin: .5rem 0 0; color: #c9ccd2; }
+
+.contact { background: var(--alloy); color: var(--ink); padding: clamp(4rem, 9vw, 8rem) var(--edge); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); }
+.contact ul { margin: 0; padding: 0; list-style: none; font-size: clamp(1.1rem, 1.6vw, 1.35rem); font-weight: 700; }
+.contact li { padding: .8rem 0; border-bottom: 1px solid #9a9ea5; }
+.contact .button:hover { background: var(--ink); color: var(--white); }
+.small { font-size: .9rem; }
+
+footer { padding: 4rem var(--edge) 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem clamp(2rem, 5vw, 5rem); color: var(--quiet); font-size: .9rem; line-height: 1.8; }
+footer h2 { font-size: 1rem; color: var(--white); }
+.end { grid-column: 1 / -1; max-width: none; display: flex; flex-wrap: wrap; gap: .5rem 2rem; }
+
+@media (max-width: 760px) {
+  .wide, .pair, .work, .how dl, .contact, footer { grid-template-columns: 1fr; }
+  .bar nav a:nth-child(-n+2) { display: none; }
+  .scrub .stage { height: 340vh; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .scrub .say { transition: none; } }
