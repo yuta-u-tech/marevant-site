@@ -17,10 +17,11 @@
 <link rel="stylesheet" href="home.css">
 </head>
 <body>
-<a class="skip" href="#services">本文へ</a>
+<a class="skip" href="#code">本文へ</a>
 <header class="bar">
   <a class="logo" href="./"><img src="assets/logo.svg" alt="Marevant" width="179" height="15"></a>
   <nav aria-label="ページ内">
+    <a href="#code">コードと形</a>
     <a href="#services">できること</a>
     <a href="#work">作品</a>
     <a href="#contact">仕事の相談</a>
@@ -41,6 +42,38 @@
         <p><a class="button" href="#contact">仕事を相談する</a></p>
       </div>
     </div>
+  </section>
+
+  <section class="how" id="code">
+    <div class="bench">
+      <div class="lead">
+        <h2>数字を変えると、形が変わる</h2>
+        <p>試作したホイールの羽根を作る、実際のコードです。つまみを動かすと、その数字で作ったホイールに替わります。</p>
+      </div>
+      <pre tabindex="0" aria-label="ホイールの羽根を作る Rust のコード"><code><i>/// 羽根が、回る向きへ流れてねじれる</i>
+Style::Turbine { blades: <output for="blades" data-show="blades">11.0</output>, sweep: <output for="sweep" data-show="sweep">0.62</output> }
+
+Style::Turbine { blades, sweep } =&gt; {
+    <b>let</b> off = folded(blades, angle - sweep * t.powf(1.3));
+    <b>let</b> slope = r * sweep * 1.3 * t.powf(0.3) / (size.rim - 48.0);
+    <b>let</b> across = r * off / slope.hypot(1.0);
+    <b>let</b> half = 6.5 + 7.5 * (t - 0.35).powi(2) + 5.0 * t.powi(4);
+    layer(across.abs() - half, 0.75 * (across + half), deep * 0.7)
+}</code></pre>
+      <form class="knobs">
+        <label for="blades">羽根の枚数 <span>blades</span></label>
+        <input type="range" id="blades" min="0" max="3" step="1" value="2" aria-valuetext="11 枚">
+        <label for="sweep">ねじれ <span>sweep</span></label>
+        <input type="range" id="sweep" min="0" max="3" step="1" value="2" aria-valuetext="0.62">
+      </form>
+      <img class="made" src="assets/wheel/11-0.62.webp" alt="羽根が 11 枚、ねじれが 0.62 のホイール" width="1000" height="1000" loading="lazy">
+    </div>
+    <dl>
+      <div><dt>組み立てを検査できる</dt><dd>部品どうしがぶつからないか、正しくはまるかを、コードで確かめながら作ります。</dd></div>
+      <div><dt>あとから直しやすい</dt><dd>形も動きも数値で決まっています。寸法や色が変わったら、その数値を直して描き直します。</dd></div>
+      <div><dt>光を計算して描く</dt><dd>光の進み方をたどるパストレーシングで、金属やガラスの映り込みを描きます。</dd></div>
+    </dl>
+    <p>Marevant は開発中のエンジンで、将来はオープンソースとして公開することを目指しています。</p>
   </section>
 
   <section class="services" id="services">
@@ -79,16 +112,6 @@
       <p>車は架空のもので、実在するメーカーや製品とは関係ありません。</p>
       <p><a href="https://www.youtube.com/@marevant-utech">YouTube チャンネルを見る</a></p>
     </div>
-  </section>
-
-  <section class="how">
-    <h2>コードで作ると、何が違うか</h2>
-    <dl>
-      <div><dt>組み立てを検査できる</dt><dd>部品どうしがぶつからないか、正しくはまるかを、コードで確かめながら作ります。</dd></div>
-      <div><dt>あとから直しやすい</dt><dd>形も動きも数値で決まっています。寸法や色が変わったら、その数値を直して描き直します。</dd></div>
-      <div><dt>光を計算して描く</dt><dd>光の進み方をたどるパストレーシングで、金属やガラスの映り込みを描きます。</dd></div>
-    </dl>
-    <p>Marevant は開発中のエンジンで、将来はオープンソースとして公開することを目指しています。</p>
   </section>
 
   <section class="contact" id="contact">

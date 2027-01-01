@@ -111,7 +111,43 @@ function startFilm(link) {
   })
 }
 
+// コードの中の数字をつまみで変え、その値で描いておいたホイールに替える
+const BLADES = [5, 8, 11, 14]
+const SWEEPS = ['0', '0.3', '0.62', '1']
+
+function startBench(bench) {
+  const [blades, sweep] = ['blades', 'sweep'].map((id) => bench.querySelector(`#${id}`))
+  const made = bench.querySelector('.made')
+  const file = (b, s) => `assets/wheel/${b}-${s}.webp`
+  const show = (name, text) => {
+    bench.querySelector(`[data-show="${name}"]`).textContent = text
+  }
+
+  const change = () => {
+    const [b, s] = [BLADES[blades.value], SWEEPS[sweep.value]]
+    show('blades', `${b}.0`)
+    show('sweep', s.includes('.') ? s : `${s}.0`)
+    blades.setAttribute('aria-valuetext', `${b} 枚`)
+    sweep.setAttribute('aria-valuetext', s)
+    made.src = file(b, s)
+    made.alt = `羽根が ${b} 枚、ねじれが ${s} のホイール`
+  }
+
+  bench.addEventListener('input', change)
+  bench.querySelector('form').addEventListener('submit', (event) => event.preventDefault())
+  change() // 戻ってきたときに、ブラウザが覚えていたつまみの位置へ合わせる
+
+  // 近づいたら全部読んでおき、つまみにすぐ付いてくるようにする
+  const watch = new IntersectionObserver((seen) => {
+    if (!seen.some((entry) => entry.isIntersecting)) return
+    watch.disconnect()
+    BLADES.forEach((b) => SWEEPS.forEach((s) => { new Image().src = file(b, s) }))
+  }, { rootMargin: '600px' })
+  watch.observe(bench)
+}
+
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   startStage(document.querySelector('.stage'))
 }
 startFilm(document.querySelector('.play'))
+startBench(document.querySelector('.bench'))

@@ -54,7 +54,18 @@ a { color: inherit; text-decoration-color: var(--red); text-decoration-thickness
 .play span { position: absolute; left: 0; bottom: 0; padding: .6rem 1.25rem; background: var(--red); color: #000; font-weight: 700; }
 .play:hover span { background: var(--white); }
 
-.how { padding: 0 var(--edge) clamp(4rem, 9vw, 8rem); }
+.how { padding: clamp(4rem, 9vw, 8rem) var(--edge); }
+.bench { margin-bottom: clamp(3rem, 5vw, 4.5rem); display: grid; grid-template: "lead made" auto "code made" auto "knobs made" auto / minmax(0, 1.1fr) minmax(0, 1fr); gap: 2rem clamp(1.5rem, 4vw, 4rem); align-items: center; }
+.lead { grid-area: lead; }
+.bench pre { grid-area: code; margin: 0; overflow-x: auto; font: 400 clamp(.78rem, 1.02vw, 1rem)/2 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: #d5d8de; }
+.bench i { color: var(--quiet); font-style: normal; }
+.bench b { color: #e58a55; font-weight: 400; } /* 骨組みの管の色 */
+.bench output { padding: .1em .35em; background: var(--white); color: var(--ink); font-weight: 700; font-family: inherit; }
+.knobs { grid-area: knobs; display: grid; grid-template-columns: max-content minmax(0, 22rem); gap: 1rem 1.5rem; align-items: center; }
+.knobs label { font-weight: 700; }
+.knobs span { margin-left: .5rem; color: var(--quiet); font: 400 .9rem ui-monospace, Menlo, Consolas, monospace; }
+.knobs input { width: 100%; height: 2.5rem; accent-color: var(--red); cursor: pointer; }
+.made { grid-area: made; width: 100%; -webkit-mask: linear-gradient(#000 72%, #0000), linear-gradient(90deg, #0000, #000 14% 86%, #0000); -webkit-mask-composite: source-in; mask: linear-gradient(#000 72%, #0000), linear-gradient(90deg, #0000, #000 14% 86%, #0000); mask-composite: intersect; }
 .how dl { margin: 2rem 0 2.5rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 3vw, 3rem); }
 .how dt { font-weight: 700; font-size: 1.25rem; }
 .how dd { margin: .5rem 0 0; color: #c9ccd2; }
@@ -71,7 +82,8 @@ footer h2 { font-size: 1rem; color: var(--white); }
 
 @media (max-width: 760px) {
   .wide, .pair, .work, .how dl, .contact, footer { grid-template-columns: 1fr; }
-  .bar nav a:nth-child(-n+2) { display: none; }
+  .bench { grid-template: "lead" "made" "knobs" "code" / minmax(0, 1fr); }
+  .bar nav a:not(:last-child) { display: none; }
   .scrub .stage { height: 340vh; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .scrub .say { transition: none; } }
