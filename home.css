@@ -65,7 +65,7 @@ a { color: inherit; text-decoration-color: var(--red); text-decoration-thickness
 .contact .button:hover { background: var(--ink); color: var(--white); }
 .small { font-size: .9rem; }
 
-footer { padding: 4rem var(--edge) 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem clamp(2rem, 5vw, 5rem); color: var(--quiet); font-size: .9rem; line-height: 1.8; }
+footer { padding: 4rem var(--edge) 3rem; display: grid; gap: 2.5rem clamp(2rem, 5vw, 5rem); color: var(--quiet); font-size: .9rem; line-height: 1.8; }
 footer h2 { font-size: 1rem; color: var(--white); }
 .end { grid-column: 1 / -1; max-width: none; display: flex; flex-wrap: wrap; gap: .5rem 2rem; }
 

@@ -4,5 +4,5 @@
 
 - 手元で見る: `python3 -m http.server -d .`
 - 文章を変えたら書体を作り直す: `tools/assets.py` の先頭を見る
-- `privacy.html` の場所と、トップページのアプリの説明は、Google の認証画面から参照しているので消さない
+- `privacy.html` と `app.html` は、Google の認証のためのページ。消さない。トップページにはアプリの話を書かない
 - 書体は Zen Kaku Gothic New（`assets/fonts/OFL.txt`）。映像と絵はすべて Marevant で作ったもの
