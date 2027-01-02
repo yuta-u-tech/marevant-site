@@ -2,7 +2,7 @@
 
     uv run --with pillow --with fonttools --with brotli tools/assets.py <外板のクリップ> <本編> <静止画> <書体のフォルダ>
 
-書体は Zen Kaku Gothic New（OFL）の Medium と Bold。ページにある文字だけを残すので、
+書体は Zen Kaku Gothic New（OFL）の Medium と Bold。ページと home.js にある文字だけを残すので、
 文章を変えたら `--fonts-only <書体のフォルダ>` で作り直す。
 """
 
@@ -54,8 +54,9 @@ def stills(film, poster):
 
 
 def fonts(folder):
-    pages = "".join(p.read_text() for p in ROOT.glob("*.html"))
-    letters = set(re.sub(r"<[^>]+>", "", pages)) | {chr(c) for c in range(32, 127)}
+    pages = "".join(re.sub(r"<[^>]+>", "", p.read_text()) for p in ROOT.glob("*.html"))
+    pages += "".join(p.read_text() for p in ROOT.glob("*.js"))
+    letters = set(pages) | {chr(c) for c in range(32, 127)}
     for weight in ("Medium", "Bold"):
         options = subset.Options(flavor="woff2", layout_features=["*"])
         font = subset.load_font(str(Path(folder) / f"ZenKakuGothicNew-{weight}.ttf"), options)

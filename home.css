@@ -47,6 +47,7 @@ a { color: inherit; text-decoration-color: var(--red); text-decoration-thickness
 .pair { margin-top: clamp(2.5rem, 5vw, 4.5rem); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 3vw, 3rem); }
 
 .work { padding: clamp(4rem, 9vw, 8rem) var(--edge); display: grid; grid-template-columns: 2fr 1fr; gap: clamp(1.5rem, 3vw, 3rem); align-items: end; }
+.about + .film { margin-top: clamp(2rem, 4vw, 4rem); }
 .work h2 { font-size: clamp(1.4rem, 2.4vw, 2.1rem); }
 .film { aspect-ratio: 16 / 9; background: #101114; }
 .film iframe { width: 100%; height: 100%; border: 0; display: block; }
@@ -66,7 +67,12 @@ a { color: inherit; text-decoration-color: var(--red); text-decoration-thickness
 .knobs span { margin-left: .5rem; color: var(--quiet); font: 400 .9rem ui-monospace, Menlo, Consolas, monospace; }
 .knobs input { width: 100%; height: 2.5rem; accent-color: var(--red); cursor: pointer; }
 .made { grid-area: made; width: 100%; -webkit-mask: linear-gradient(#000 72%, #0000), linear-gradient(90deg, #0000, #000 14% 86%, #0000); -webkit-mask-composite: source-in; mask: linear-gradient(#000 72%, #0000), linear-gradient(90deg, #0000, #000 14% 86%, #0000); mask-composite: intersect; }
-.how dl { margin: 2rem 0 2.5rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 3vw, 3rem); }
+/* 宝石は絵を左に置く。絵の背景はページと同じ黒なので、端を溶かさない */
+.gem { margin-top: clamp(5rem, 9vw, 8rem); grid-template: "made lead" auto "made code" auto "made knobs" auto / minmax(0, 1fr) minmax(0, 1.1fr); }
+.gem .made { -webkit-mask: none; mask: none; }
+.knobs p { grid-column: 1 / -1; contain: inline-size; margin: 0; min-height: 5.7em; }
+.knobs strong { display: block; }
+.how dl { margin: 2rem 0 2.5rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(1.5rem, 3vw, 3rem); }
 .how dt { font-weight: 700; font-size: 1.25rem; }
 .how dd { margin: .5rem 0 0; color: #c9ccd2; }
 

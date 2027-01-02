@@ -103,12 +103,22 @@ function startFilm(link) {
     event.preventDefault()
     const player = document.createElement('iframe')
     player.src = `https://www.youtube-nocookie.com/embed/${link.dataset.video}?autoplay=1&rel=0`
-    player.title = 'MAREVANT now starting...'
+    player.title = link.dataset.title
     player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'
     player.referrerPolicy = 'strict-origin-when-cross-origin'
     link.replaceWith(player)
     player.focus()
   })
+}
+
+// 近づいたら全部読んでおき、つまみにすぐ付いてくるようにする
+function readEarly(bench, files) {
+  const watch = new IntersectionObserver((seen) => {
+    if (!seen.some((entry) => entry.isIntersecting)) return
+    watch.disconnect()
+    files.forEach((name) => { new Image().src = name })
+  }, { rootMargin: '600px' })
+  watch.observe(bench)
 }
 
 // コードの中の数字をつまみで変え、その値で描いておいたホイールに替える
@@ -137,17 +147,46 @@ function startBench(bench) {
   bench.querySelector('form').addEventListener('submit', (event) => event.preventDefault())
   change() // 戻ってきたときに、ブラウザが覚えていたつまみの位置へ合わせる
 
-  // 近づいたら全部読んでおき、つまみにすぐ付いてくるようにする
-  const watch = new IntersectionObserver((seen) => {
-    if (!seen.some((entry) => entry.isIntersecting)) return
-    watch.disconnect()
-    BLADES.forEach((b) => SWEEPS.forEach((s) => { new Image().src = file(b, s) }))
-  }, { rootMargin: '600px' })
-  watch.observe(bench)
+  readEarly(bench, BLADES.flatMap((b) => SWEEPS.map((s) => file(b, s))))
+}
+
+// 光をたどる道のりの数と、その絵で見えるもの
+const LIGHTS = [
+  [2, '石の表面で跳ねた光だけです。中は暗いままです。'],
+  [4, '石の中で 1 回跳ねて出てくる光が加わります。まだほとんど見えません。'],
+  [5, '石の中で 2 回跳ねて、上へ抜ける光が加わります。ここで急に輝きます。'],
+  [7, '石の中で 4 回まで跳ねた光が加わります。'],
+  [8, '石の中で 5 回まで跳ねた光が加わり、暗かった所が埋まっていきます。'],
+  [12, '石の中で 9 回まで跳ねた光が加わり、模様が細かくなります。'],
+  [32, '長く跳ね続けた光も届き、細かなきらめきと色がそろいます。'],
+]
+
+function startGem(bench) {
+  const knob = bench.querySelector('#depth')
+  const made = bench.querySelector('.made')
+  const [count, seen] = ['strong', '#seen'].map((name) => bench.querySelector(name))
+  const file = (depth) => `assets/gem/${depth}.webp`
+
+  const change = () => {
+    const [depth, text] = LIGHTS[knob.value]
+    const times = `面に ${depth - 1} 回当たるまで`
+    bench.querySelector('[data-show="depth"]').textContent = depth
+    knob.setAttribute('aria-valuetext', times)
+    count.textContent = times
+    seen.replaceChildren(count, text)
+    made.src = file(depth)
+    made.alt = `光を${times}たどって描いたダイヤモンド`
+  }
+
+  bench.addEventListener('input', change)
+  bench.querySelector('form').addEventListener('submit', (event) => event.preventDefault())
+  change()
+  readEarly(bench, LIGHTS.map(([depth]) => file(depth)))
 }
 
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   startStage(document.querySelector('.stage'))
 }
-startFilm(document.querySelector('.play'))
+document.querySelectorAll('.play').forEach(startFilm)
 startBench(document.querySelector('.bench'))
+startGem(document.querySelector('.gem'))

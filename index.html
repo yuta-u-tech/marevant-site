@@ -71,8 +71,33 @@ Style::Turbine { blades, sweep } =&gt; {
     <dl>
       <div><dt>組み立てを検査できる</dt><dd>部品どうしがぶつからないか、正しくはまるかを、コードで確かめながら作ります。</dd></div>
       <div><dt>あとから直しやすい</dt><dd>形も動きも数値で決まっています。寸法や色が変わったら、その数値を直して描き直します。</dd></div>
-      <div><dt>光を計算して描く</dt><dd>光の進み方をたどるパストレーシングで、金属やガラスの映り込みを描きます。</dd></div>
     </dl>
+    <div class="bench gem" id="light">
+      <div class="lead">
+        <h2>光を追うほど、宝石が輝く</h2>
+        <p>パストレーシングは、目に届く光がどこから来たのかを、1 本ずつたどって絵を描く方法です。光は石の面に当たるたびに、跳ね返るか、曲がって進みます。何回目の面までたどるかを、つまみで変えられます。</p>
+      </div>
+      <pre tabindex="0" aria-label="光をたどる Rust のコードの抜粋"><code><i>/// たどる道のりの数。面に当たる回数より 1 多い</i>
+max_depth: <output for="depth" data-show="depth">32</output>,
+
+<b>for</b> depth <b>in</b> 1..=cfg.max_depth {
+    <i>// 次に当たる面を探す</i>
+    <b>let</b> Some((obj, hit)) = closest(scene, &amp;ray, cfg.far) <b>else</b> { … };
+    <i>// 明かりに着いていたら、その光を足す</i>
+    sum = sum + mul(throughput, m.emission) * w_emit;
+    <i>// 跳ね返るか、曲がって進むか</i>
+    <b>let</b> Some((dir, scale, side, refracted)) =
+        dielectric_scatter(ior, ray.dir, hit.normal, shading_n, rng) <b>else</b> { … };
+    throughput = throughput * scale;
+    ray = Ray { origin: …, dir };
+}</code></pre>
+      <form class="knobs">
+        <label for="depth">光をたどる長さ</label>
+        <input type="range" id="depth" min="0" max="6" step="1" value="6" aria-valuetext="面に 31 回当たるまで" aria-describedby="seen">
+        <p id="seen" aria-live="polite"><strong>面に 31 回当たるまで</strong>長く跳ね続けた光も届き、細かなきらめきと色がそろいます。</p>
+      </form>
+      <img class="made" src="assets/gem/32.webp" alt="光を面に 31 回当たるまでたどって描いたダイヤモンド" width="1000" height="1000" loading="lazy">
+    </div>
     <p>Marevant は開発中のエンジンで、将来はオープンソースとして公開することを目指しています。</p>
   </section>
 
@@ -101,7 +126,17 @@ Style::Turbine { blades, sweep } =&gt; {
 
   <section class="work" id="work">
     <div class="film">
-      <a class="play" href="https://youtu.be/-3CY_OVng7E" data-video="-3CY_OVng7E">
+      <a class="play" href="https://youtu.be/wSqeRUZ6SKM" data-video="wSqeRUZ6SKM" data-title="宝石の輝きはどこから来るのか">
+        <img src="assets/img/crystals.webp" alt="" width="1600" height="900" loading="lazy">
+        <span>再生する（4 分 13 秒、音が出ます）</span>
+      </a>
+    </div>
+    <div class="about">
+      <h2>宝石の輝きはどこから来るのか</h2>
+      <p>ルビーの赤、エメラルドの緑、ダイヤモンドの虹色。石の中の原子まで寄り、光に何が起きているのかを、ナレーションなしで見せます。自主制作の映像です。</p>
+    </div>
+    <div class="film">
+      <a class="play" href="https://youtu.be/-3CY_OVng7E" data-video="-3CY_OVng7E" data-title="MAREVANT now starting...">
         <img src="assets/img/engine.webp" alt="" width="1600" height="900" loading="lazy">
         <span>再生する（2 分 2 秒、音が出ます）</span>
       </a>
